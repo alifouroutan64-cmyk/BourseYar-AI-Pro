@@ -1,0 +1,19 @@
+name: Python Windows app validation
+on:
+  push:
+    branches: [main, master, rewrite/complete-stable]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile single-file app
+        run: python -m py_compile BourseYar.py
+      - name: Check Tkinter availability
+        run: python -c "import tkinter; print('Tkinter available')"
